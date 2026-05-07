@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Fendi & Shinta</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;600&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #c5a059; --white: #ffffff; --dark: #1a1a1a; --bg: #fdfbf7; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { font-family: 'Cormorant Garamond', serif; background-color: var(--bg); color: var(--dark); overflow-x: hidden; scroll-behavior: smooth; }
+        .hero { height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .parallax-bg { position: absolute; width: 120%; height: 120%; top: -10%; background: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2069') center/cover; z-index: -1; filter: brightness(0.5); transform: translateZ(0); }
+        .hero-content { color: white; text-align: center; z-index: 10; }
+        .hero-content h1 { font-family: 'Great Vibes', cursive; font-size: 4rem; margin: 10px 0; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .date-badge { border: 1px solid white; padding: 10px 25px; display: inline-block; letter-spacing: 5px; font-family: 'Montserrat', sans-serif; font-size: 0.8rem; }
+        .content-section { padding: 100px 25px; text-align: center; background: white; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); max-width: 600px; margin: 0 auto; padding: 40px 20px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.05); }
+        .couple-name { font-family: 'Great Vibes', cursive; font-size: 3rem; color: var(--gold); margin: 15px 0; }
+        .countdown-divider { height: 40vh; position: relative; display: flex; align-items: center; justify-content: center; background: url('https://images.unsplash.com/photo-1465495910483-0d674115f97f?q=80&w=2070') center/cover fixed; }
+        .countdown-divider::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.5); }
+        .timer-container { z-index: 2; color: white; display: flex; gap: 15px; }
+        .time-box { background: rgba(197, 160, 89, 0.9); padding: 15px; border-radius: 10px; min-width: 75px; text-align: center; }
+        .time-box span { display: block; font-size: 1.8rem; font-weight: bold; }
+        .btn-gold { display: inline-block; padding: 15px 40px; background: var(--gold); color: white; text-decoration: none; border-radius: 50px; font-family: 'Montserrat', sans-serif; font-size: 0.7rem; letter-spacing: 2px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="parallax-bg" id="parallax"></div>
+        <div class="hero-content" data-aos="zoom-out" data-aos-duration="2000">
+            <p style="letter-spacing: 5px;">THE WEDDING OF</p>
+            <h1>Fendi & Shinta</h1>
+            <div class="date-badge">12 . 12 . 2026</div>
+        </div>
+    </section>
+    <section class="content-section">
+        <div class="glass-card" data-aos="fade-up">
+            <p style="font-style: italic; color: #888; margin-bottom: 30px;">"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri..."</p>
+            <div class="couple-name">Fendi Saputra</div>
+            <p>Putra dari Bpk. Ahmad & Ibu Siti</p>
+            <div style="font-size: 2rem; color: var(--gold); margin: 10px 0;">&</div>
+            <div class="couple-name">Shinta Amalia</div>
+            <p>Putri dari Bpk. Budi & Ibu Ani</p>
+        </div>
+    </section>
+    <section class="countdown-divider">
+        <div class="timer-container" data-aos="flip-up">
+            <div class="time-box"><span id="days">00</span>Hari</div>
+            <div class="time-box"><span id="hours">00</span>Jam</div>
+            <div class="time-box"><span id="mins">00</span>Min</div>
+        </div>
+    </section>
+    <section class="content-section" style="background: #fcfcfc;">
+        <h2 style="letter-spacing: 5px; margin-bottom: 20px;">LOKASI ACARA</h2>
+        <p><strong>Sabtu, 12 Desember 2026</strong></p>
+        <p>Grand Ballroom Kencana, Surabaya</p>
+        <a href="https://maps.google.com" class="btn-gold">BUKA GOOGLE MAPS</a>
+    </section>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true });
+        const target = new Date("Dec 12, 2026 09:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const gap = target - now;
+            document.getElementById("days").innerText = Math.floor(gap / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((gap % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("mins").innerText = Math.floor((gap % (1000 * 60 * 60)) / (1000 * 60));
+        }, 1000);
+        window.addEventListener('scroll', () => {
+            const scroll = window.pageYOffset;
+            document.getElementById('parallax').style.transform = `translateY(${scroll * 0.4}px)`;
+        });
+    </script>
+</body>
+      </html>
